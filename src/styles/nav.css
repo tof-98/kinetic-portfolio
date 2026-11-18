@@ -61,20 +61,6 @@
 .bar nav a.on {
   color: var(--accent);
 }
-.bar .av {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--ink-2);
-  font-size: 11px;
-}
-.bar .av .led {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: led calc(2.2s / var(--A)) infinite;
-}
 @keyframes led {
   0% {
     box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 42%, transparent);
@@ -137,7 +123,6 @@
 }
 @media (max-width: 820px) {
   .bar nav,
-  .bar .av,
   .nav-cv {
     display: none;
   }
@@ -348,9 +333,6 @@
   font-size: 12px;
   letter-spacing: 0.03em;
   color: var(--ink-3);
-}
-.navsheet-foot .ac {
-  color: var(--accent);
 }
 .navsheet-foot .ns-cv {
   display: inline-flex;

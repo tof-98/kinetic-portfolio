@@ -1,6 +1,5 @@
 ---
 import LogoAscendant from './LogoAscendant.astro';
-import { SITE } from '../data/site';
 ---
 
 <div class="bar" id="bar">
@@ -15,7 +14,6 @@ import { SITE } from '../data/site';
     <a href="#contact">Contact</a>
   </nav>
   <div class="bar-right">
-    <span class="av"><span class="led"></span>{SITE.availability.short}</span>
     <a class="nav-cv" href="/cv.pdf" target="_blank" rel="noopener"
       >CV <span class="cv-ar">↓</span></a
     >
@@ -78,7 +76,6 @@ import { SITE } from '../data/site';
     <a class="nav-cv ns-cv" href="/cv.pdf" target="_blank" rel="noopener"
       >CV <span class="cv-ar">↓</span></a
     >
-    <span><span class="ac">●</span> {SITE.availability.long}</span>
     <span>Hall in Tirol, AT</span>
   </div>
 </div>
