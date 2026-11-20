@@ -6,8 +6,39 @@ const TIER_NAME: Record<number, string> = {
   2: 'proficient',
   1: 'familiar',
 };
-const lastIx = String(SKILLS.length).padStart(2, '0');
-const HUES = ['h-1', 'h-2', 'h-3', 'h-4'];
+
+// One row per domain. Its first tier present is the row's big "lead" words
+// (Security has no core tier, so its proficient skills lead, styled dimmer);
+// the remaining tiers are pills in the detail area below the rows. `i` is a
+// running index that staggers the pills' enter animation.
+const domains = SKILLS.map((s) => {
+  const present = ([3, 2, 1] as const).filter((t) =>
+    s.items.some(([, tt]) => tt === t),
+  );
+  const names = (t: number) =>
+    s.items.filter(([, tt]) => tt === t).map(([name]) => name);
+  const coreN = names(3).length;
+  let i = 0;
+  return {
+    name: s.name,
+    note: s.note,
+    ghost: s.ghost ?? s.name,
+    leadTier: present[0],
+    lead: names(present[0]),
+    rest: present.slice(1).map((t) => ({
+      cap: TIER_NAME[t],
+      fam: t === 1,
+      words: names(t).map((name) => ({ name, i: i++ })),
+    })),
+    tally: coreN
+      ? `${s.items.length} skills · ${coreN} core`
+      : `${s.items.length} skills`,
+  };
+});
+const coreTotal = SKILLS.flatMap((s) => s.items).filter(
+  ([, t]) => t === 3,
+).length;
+const allTotal = SKILLS.flatMap((s) => s.items).length;
 ---
 
 <section id="stack" data-screen-label="Stack">
@@ -19,75 +50,99 @@ const HUES = ['h-1', 'h-2', 'h-3', 'h-4'];
       <span class="meta">core / proficient / familiar</span>
     </div>
 
-    <div class="dp-wrap rv" id="stackGrid">
-      {
-        SKILLS.map((s, i) => {
-          const present = ([3, 2, 1] as const).filter((t) =>
-            s.items.some(([, tt]) => tt === t),
-          );
-          const coreN = s.items.filter(([, t]) => t === 3).length;
-          const tally = coreN
-            ? `${s.items.length} skills · ${coreN} core`
-            : `${s.items.length} skills`;
-          return (
-            <div class={`dp-lane ${HUES[i % HUES.length]}`}>
-              <div class="dp-wash" aria-hidden="true" />
-              <span class="dp-ghost" aria-hidden="true">
-                {(s.ghost ?? s.name).slice(0, 5)}
+    <div class="cw">
+      <span class="cw-ghost" aria-hidden="true">{domains[0].ghost}</span>
+
+      <div class="cw-top">
+        <span class="cw-sum">
+          <b>{coreTotal} core skills</b> across {domains.length} domains · {
+            allTotal
+          } in total
+        </span>
+        <span class="cw-state">auto</span>
+      </div>
+
+      <div
+        class="cw-rows"
+        role="tablist"
+        aria-label="Skill domains"
+        aria-orientation="vertical"
+      >
+        {
+          domains.map((d, i) => (
+            <button
+              type="button"
+              class="cw-row"
+              id={`cw-tab-${i}`}
+              role="tab"
+              aria-controls={`cw-x-${i}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+              data-lead={d.leadTier}
+              data-ghost={d.ghost}
+            >
+              <span class="cw-lab">
+                <span class="cw-ix">0{i + 1}</span>
+                <span class="cw-name">{d.name}</span>
+                <span class="cw-prog" aria-hidden="true" />
               </span>
-              <div class="dp-meta">
-                <span class="dp-ix">
-                  0{i + 1} / {lastIx}
+              <span class="cw-line">
+                {d.lead.map((name, k) => (
+                  <>
+                    <span class="cw-w" style={`--i:${k}`}>
+                      {name}
+                    </span>
+                    {k < d.lead.length - 1 && (
+                      <span class="cw-sep" aria-hidden="true">
+                        /
+                      </span>
+                    )}
+                  </>
+                ))}
+              </span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="cw-extra">
+        {
+          domains.map((d, i) => (
+            <div
+              class:list={['cw-x', { on: i === 0 }]}
+              id={`cw-x-${i}`}
+              role="tabpanel"
+              aria-labelledby={`cw-tab-${i}`}
+            >
+              <div class="cw-xhead">
+                <span class="cw-note">{d.note}</span>
+                <span class="cw-tally">
+                  {d.name} · {d.tally}
                 </span>
-                <span class="dp-note">{s.note}</span>
-                <h3 class="dp-dom">{s.name}</h3>
-                <span class="dp-tick" />
-                <span class="dp-count">{tally}</span>
               </div>
-              <div class="dp-skills">
-                {present.map((t, ri) => {
-                  const arr = s.items
-                    .filter(([, tt]) => tt === t)
-                    .map(([n]) => n);
-                  const hero = ri === 0;
-                  const lineClass = hero ? 'core' : t === 2 ? 'prof' : 'fam';
-                  return (
-                    <div class="dp-row">
-                      <span class="dp-cap">{TIER_NAME[t]}</span>
-                      <div
-                        class={`dp-line ${lineClass}`}
-                        style={
-                          hero
-                            ? `--chars:${arr.reduce((s, n) => s + n.length, 0) + (arr.length - 1) * 3}`
-                            : undefined
-                        }
-                      >
-                        {hero
-                          ? arr.map((n, wi) => (
-                              <>
-                                <span style={`--d:${wi}`}>{n}</span>
-                                {wi < arr.length - 1 && (
-                                  <span class="sep">/</span>
-                                )}
-                              </>
-                            ))
-                          : arr.map((n, ni) => (
-                              <>
-                                <span>{n}</span>
-                                {ni < arr.length - 1 && (
-                                  <span class="sd">·</span>
-                                )}
-                              </>
-                            ))}
-                      </div>
+              {d.rest.length ? (
+                d.rest.map((r) => (
+                  <div class="cw-rrow">
+                    <span class="cw-cap">{r.cap}</span>
+                    <div class="cw-pills">
+                      {r.words.map(({ name, i: pi }) => (
+                        <span
+                          class:list={['cw-pill', { fam: r.fam }]}
+                          style={`--i:${pi}`}
+                        >
+                          {name}
+                        </span>
+                      ))}
                     </div>
-                  );
-                })}
-              </div>
+                  </div>
+                ))
+              ) : (
+                <p class="cw-none">All listed skills are shown above.</p>
+              )}
             </div>
-          );
-        })
-      }
+          ))
+        }
+      </div>
     </div>
 
     <div class="stack-coda rv">

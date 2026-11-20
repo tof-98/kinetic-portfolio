@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "build:cv": "node scripts/build-cv.mjs",
     "check": "astro check",
     "format": "prettier --write \"src/**/*.{astro,ts,css}\"",
     "format:check": "prettier --check \"src/**/*.{astro,ts,css}\""

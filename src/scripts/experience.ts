@@ -25,14 +25,29 @@ function initExperienceTimeline() {
   let phases: Phase[] = [];
   let totalDur = 0;
 
+  // Layout position of an element relative to .body, ignoring CSS transforms.
+  // getBoundingClientRect() would include the scroll-reveal transform
+  // (.mg-r translateY(±48px)) still applied to .commit while it animates in,
+  // so the pulse would stop short of every node.
+  function layoutOffset(el: HTMLElement) {
+    let x = 0,
+      y = 0,
+      cur: HTMLElement | null = el;
+    while (cur && cur !== body) {
+      x += cur.offsetLeft;
+      y += cur.offsetTop;
+      cur = cur.offsetParent as HTMLElement | null;
+    }
+    return { x, y };
+  }
+
   function measure() {
-    const b = body.getBoundingClientRect();
     centers = nodes.map((n) => {
-      const r = n.getBoundingClientRect();
+      const o = layoutOffset(n);
       return {
         el: n,
-        y: r.top - b.top + r.height / 2,
-        x: r.left - b.left + r.width / 2,
+        y: o.y + n.offsetHeight / 2,
+        x: o.x + n.offsetWidth / 2,
       };
     });
     $pulse.css('left', centers[0].x + 'px');

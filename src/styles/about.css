@@ -1,4 +1,22 @@
 /* ===== ABOUT — two modes ===== */
+/* soft gold top glow — softer echo of the hero light */
+#about {
+  position: relative;
+  isolation: isolate;
+}
+#about::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 420px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(231, 185, 74, 0.06),
+    transparent 65%
+  );
+}
 .modes {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -11,6 +29,7 @@
 }
 .mode {
   border: 1px solid var(--line);
+  border-radius: var(--r-card);
   background: var(--panel);
   padding: clamp(26px, 3vw, 36px) clamp(28px, 3.2vw, 38px)
     clamp(24px, 3vw, 34px);
@@ -114,6 +133,7 @@
   position: relative;
   aspect-ratio: var(--spot-ar);
   overflow: hidden;
+  border-radius: var(--r-card);
   background: #0c0c0f;
   border: 1px solid var(--line-2);
   perspective: 1500px;

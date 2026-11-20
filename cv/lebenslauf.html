@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Toufic Hanna – Lebenslauf</title>
+    <!--
+      German mirror of cv/cv.html (the source of truth) → public/lebenslauf.pdf.
+      Change cv.html first, then mirror it here and run: npm run build:cv
+      Must stay one A4 page — the build script fails otherwise.
+    -->
+    <style>
+      :root {
+        --ink: #1a1a1a;
+        --text: #2a2a2a;
+        --muted: #6e6e6e;
+        --dark: #1c2126;
+        --gold: #b08430;
+        --strip: #faf7f1;
+        --strip-border: #efe6d6;
+        --tag-border: #d9d9d9;
+        --serif: 'Liberation Serif', 'Times New Roman', Times, serif;
+        --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 210mm;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body {
+        background: #fff;
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 12px;
+        line-height: 1.42;
+      }
+
+      strong {
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* ── Header ── */
+      .header {
+        background: var(--dark);
+        color: #d6d6d6;
+        padding: 10px 44px 13px;
+      }
+
+      .name {
+        font-family: var(--serif);
+        font-weight: 700;
+        font-size: 30px;
+        line-height: 1.1;
+        color: #fff;
+      }
+
+      .role {
+        margin-top: 2px;
+        font-size: 12.5px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #e3c98f;
+      }
+
+      .rule {
+        width: 52px;
+        height: 2.5px;
+        background: var(--gold);
+        margin: 8px 0 9px;
+      }
+
+      .contact {
+        font-size: 12px;
+        line-height: 1.75;
+      }
+
+      .sep {
+        margin: 0 6px;
+      }
+
+      /* ── Highlight strip ── */
+      .strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        background: var(--strip);
+        border-bottom: 1px solid var(--strip-border);
+        padding: 6px 40px 5px 44px;
+        font-size: 12.5px;
+        line-height: 1.35;
+      }
+
+      /* ── Body ── */
+      main {
+        padding: 10px 40px 0;
+      }
+
+      h2 {
+        font-family: var(--serif);
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--ink);
+        padding: 0 0 2px;
+        border-bottom: 1.5px solid var(--gold);
+        margin: 9px 0 7px;
+      }
+
+      section:first-child h2 {
+        margin-top: 0;
+      }
+
+      ul.arrows {
+        list-style: none;
+      }
+
+      .arrows li {
+        position: relative;
+        padding-left: 15px;
+        margin-bottom: 4px;
+      }
+
+      .arrows li::before {
+        content: '▸';
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: var(--gold);
+        font-size: 11px;
+      }
+
+      .strip .arrows li {
+        margin: 0;
+      }
+
+      .job + .job {
+        margin-top: 8px;
+      }
+
+      .job-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+
+      .job-title {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .date,
+      .meta {
+        color: var(--muted);
+      }
+
+      .org {
+        margin-bottom: 1px;
+      }
+
+      .org .meta::before {
+        content: ' · ';
+      }
+
+      .job-desc {
+        color: var(--muted);
+        font-size: 11px;
+        margin-bottom: 4px;
+      }
+
+      .job .org:last-of-type {
+        margin-bottom: 4px;
+      }
+
+      .also {
+        padding-left: 15px;
+        font-size: 11px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .also strong {
+        color: var(--text);
+      }
+
+      /* Skills: label column + tag rows */
+      .skills {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 5px 14px;
+        align-items: baseline;
+      }
+
+      .skills .skill-label {
+        margin: 0;
+      }
+
+      .skill-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin: 6px 0 3px;
+      }
+
+      .skill-label:first-of-type {
+        margin-top: 0;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 3px;
+      }
+
+      .tags span {
+        border: 1px solid var(--tag-border);
+        border-radius: 2px;
+        padding: 0 6px;
+        line-height: 18px;
+      }
+
+      section .also:last-child {
+        margin-top: 6px;
+      }
+
+      /* Projects */
+      .project + .project {
+        margin-top: 5px;
+      }
+
+      /* Bottom two columns */
+      .cols {
+        display: grid;
+        grid-template-columns: 307px 1fr;
+        gap: 30px;
+        margin-top: 6px;
+      }
+
+      .cols h2 {
+        margin-top: 0;
+      }
+
+      .degree {
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .languages {
+        margin-top: 20px;
+      }
+
+      .languages .skill-label {
+        margin-bottom: 1px;
+      }
+
+      .certs li {
+        margin-bottom: 2px;
+      }
+
+      .certs .meta::before {
+        content: ' – ';
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <h1 class="name">Toufic Hanna</h1>
+      <div class="role">Full-Stack Developer · Java / Spring &amp; React</div>
+      <div class="rule"></div>
+      <div class="contact">
+        <div>
+          <a href="mailto:toufichanna00@gmail.com">toufichanna00@gmail.com</a
+          ><span class="sep">·</span>(+43) 0676 5508715<span class="sep">·</span
+          >Hall in Tirol, Österreich
+        </div>
+        <div>
+          <a href="https://toufichanna.dev">toufichanna.dev</a
+          ><span class="sep">·</span
+          ><a href="https://github.com/tof-98">github.com/tof-98</a
+          ><span class="sep">·</span
+          ><a href="https://www.linkedin.com/in/toufic-hanna"
+            >linkedin.com/in/toufic-hanna</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <ul class="strip arrows">
+      <li>Windows→Web-Migration <strong>eigenverantwortet</strong></li>
+      <li><strong>MFA &amp; SAML-SSO</strong> plattformweit</li>
+      <li>SQL-Performance: Timeout <strong>eliminiert</strong></li>
+    </ul>
+
+    <main>
+      <section>
+        <h2>Profil</h2>
+        <p>
+          Full-Stack Developer mit rund 3 Jahren Erfahrung mit sicheren,
+          skalierbaren Webanwendungen. Schwerpunkt auf
+          <strong>Java/Spring-Backends</strong> und
+          <strong>React-Frontends</strong>, Stärken in Authentifizierung,
+          API-Design und Datenbank-Performance. Arbeitsberechtigt in Österreich,
+          seit Januar 2024 durchgehend beschäftigt; Wechsel zur
+          Rot-Weiß-Rot-Karte plus (freier Arbeitsmarktzugang) möglich.
+        </p>
+      </section>
+
+      <section>
+        <h2>Berufserfahrung</h2>
+
+        <div class="job">
+          <div class="job-head">
+            <span class="job-title">Full-Stack Developer</span>
+            <span class="date">Januar 2024 – heute</span>
+          </div>
+          <div class="org">
+            <strong>LITTERA Software &amp; Consulting GmbH</strong
+            ><span class="meta">Hall in Tirol, Österreich</span>
+          </div>
+          <div class="job-desc">
+            Mandantenfähige Bibliotheksmanagement-Software für Bibliotheken und
+            Institutionen
+          </div>
+          <ul class="arrows">
+            <li>
+              Verantwortet <strong>eigenständig</strong> die Migration einer
+              Windows-Desktop-Anwendung auf eine Web-Anwendung: Spezifikation in
+              Arbeitspakete zerlegt, Tickets geschätzt und umgesetzt.
+            </li>
+            <li>
+              Diagnostizierte einen Timeout bei
+              <strong>über 200 Positionen</strong> als Over-Fetching und behob
+              ihn per optimierter SQL-Abfrage <strong>vollständig</strong>.
+            </li>
+            <li>
+              Führte <strong>MFA (TOTP)</strong> mit Spring Security
+              plattformweit ein und baute
+              <strong>SAML-basiertes Single Sign-On</strong> mit externen
+              Partnern.
+            </li>
+            <li>
+              Integrierte die
+              <strong>Transactional Email API von Scaleway</strong> (Spring
+              Boot, mandantenfähig) und beendete die verzögerte Zustellung
+              zeitkritischer E-Mails – inzwischen von
+              <strong>mehreren Kundeninstitutionen</strong> genutzt.
+            </li>
+            <li>
+              Migrierte <strong>Uptime Kuma von v1 auf v2</strong> unter einem
+              eigenen Linux-Benutzer, inkl. Datenbankumzug von
+              <strong>SQLite auf MariaDB</strong> mit vollständiger Historie;
+              beide Instanzen parallel betrieben, bis v2 nachweislich stabil
+              lief, dann v1 abgeschaltet.
+            </li>
+            <li>
+              Entwickelte ein Buch-Bewertungssystem mit konfigurierbarem Schutz
+              vor anonymen Bewertungen – positives Feedback
+              <strong>mehrerer Kundenbibliotheken</strong>.
+            </li>
+          </ul>
+          <p class="also">
+            <strong>Außerdem:</strong> Batch-Katalogisierung über mehrere
+            ISBN-13, Beschaffungsmodul mit Excel-Import und Lieferanten-API,
+            Solr-Autocomplete, Bulk-Abschluss von Ausleih-Sessions in React,
+            RFID-SDK-Migration, Produktivbetreuung durch Log- und Fehleranalyse;
+            Begleitung eines Junior-Praktikanten durch Onboarding und Code
+            Reviews.
+          </p>
+        </div>
+
+        <div class="job">
+          <div class="job-head">
+            <span class="job-title">Software Developer</span>
+            <span class="date">2023</span>
+          </div>
+          <div class="org">
+            <strong>Kollaboratives Projekt</strong
+            ><span class="meta">Syrien</span>
+          </div>
+          <ul class="arrows">
+            <li>
+              Implementierte ein komplettes Gantt-Chart-Modul mit dhtmlxGantt
+              (reines PHP, ohne Framework) in <strong>sechs Monaten</strong>.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Kernkompetenzen</h2>
+        <div class="skills">
+          <div class="skill-label">Backend</div>
+          <div class="tags">
+            <span>Java</span><span>Spring Boot</span><span>JPA/Hibernate</span
+            ><span>REST APIs</span><span>JUnit</span>
+          </div>
+          <div class="skill-label">Frontend</div>
+          <div class="tags">
+            <span>React</span><span>TypeScript</span><span>JavaScript</span
+            ><span>HTML/CSS</span><span>Tailwind CSS</span>
+          </div>
+          <div class="skill-label">Daten &amp; Infrastruktur</div>
+          <div class="tags">
+            <span>PostgreSQL</span><span>SQL</span><span>Solr</span
+            ><span>Docker</span><span>Linux</span><span>Git</span
+            ><span>Nginx</span>
+          </div>
+          <div class="skill-label">Sicherheit</div>
+          <div class="tags">
+            <span>Spring Security</span><span>MFA (TOTP)</span
+            ><span>SAML SSO</span><span>JWT</span>
+          </div>
+        </div>
+        <p class="also">
+          <strong>Außerdem:</strong> PHP, Symfony, Node.js, jQuery, Drupal,
+          MariaDB, Maven, Bash, Oracle Cloud.
+        </p>
+      </section>
+
+      <section>
+        <h2>Persönliche Projekte</h2>
+        <p class="project">
+          <strong>Self-Hosted Vaultwarden</strong> · Docker · Oracle Cloud ·
+          Linux – Betreibt einen Bitwarden-kompatiblen Passwortmanager auf
+          eigener Cloud-Infrastruktur; Reverse Proxy, SSL und persistente
+          Speicherung selbst konfiguriert.
+        </p>
+        <p class="project">
+          <strong>Portfolio-Website – toufichanna.dev</strong> · Astro · Docker
+          · Oracle Cloud – Entwarf und entwickelte die eigene Portfolio-Seite;
+          Deployment und Serverkonfiguration eigenständig verantwortet.
+        </p>
+      </section>
+
+      <div class="cols">
+        <section>
+          <h2>Ausbildung</h2>
+          <div class="degree">
+            B.Sc. Software Engineering &amp; Information Systems
+          </div>
+          <div>Tishreen University · Syrien · 2016 – 2022</div>
+
+          <div class="languages">
+            <div class="skill-label">Sprachen</div>
+            <div>
+              <strong>Arabisch</strong> Muttersprache<span class="sep">·</span
+              ><strong>Deutsch</strong> C1<span class="sep">·</span
+              ><strong>Englisch</strong> B2
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Zertifikate</h2>
+          <ul class="arrows certs">
+            <li>
+              Google AI Professional Certificate<span class="meta"
+                >Coursera, Juni 2026</span
+              >
+            </li>
+            <li>
+              AI Fundamentals &amp; Compliance<span class="meta"
+                >Mindlane, Februar 2026</span
+              >
+            </li>
+            <li>
+              Google Cybersecurity Professional Certificate<span class="meta"
+                >Coursera, Dezember 2025</span
+              >
+            </li>
+            <li>
+              Object Oriented Java: Data Structures and Beyond<span class="meta"
+                >Coursera, November 2023</span
+              >
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

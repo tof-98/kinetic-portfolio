@@ -1,8 +1,8 @@
 import type { ImageMetadata } from 'astro';
-import gym from '../assets/gym.jpeg';
+import gym from '../assets/gym.jpg';
+import halfMarathon from '../assets/half-marathon.jpg';
 import church from '../assets/church-left-side.jpeg';
 import art from '../assets/art.jpeg';
-import food from '../assets/food.jpeg';
 
 export interface Moment {
   title: string;
@@ -11,10 +11,14 @@ export interface Moment {
 }
 
 export const MOMENTS: Moment[] = [
-  { title: 'Training', image: gym, objectPosition: '9% top' },
+  { title: 'Training', image: gym, objectPosition: 'center' },
+  {
+    title: 'HALF MARATHON',
+    image: halfMarathon,
+    objectPosition: 'center 60%',
+  },
   { title: 'Sacred Art', image: church, objectPosition: '25% bottom' },
   { title: 'Lost in Art', image: art, objectPosition: '5% bottom' },
-  { title: 'SLOW DINNER', image: food, objectPosition: '25% bottom' },
 ];
 
 export const TICK = [
@@ -61,7 +65,7 @@ export const HL: Project[] = [
     group: 'API · Integration',
     scale: 'Multi-tenant',
     name: 'Transactional Email API',
-    desc: 'Adopted by multiple client institutions — resolving the delayed and dropped delivery the legacy SMTP setup failed to prioritise.',
+    desc: "Integrated Scaleway's transactional email API after clients reported that important emails arrived too late — now adopted by multiple client institutions.",
     tags: ['Java', 'Spring Boot', 'Scaleway'],
   },
   {
@@ -117,7 +121,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     title: 'Full-Stack Developer',
     org: 'LITTERA Software & Consulting · Hall in Tirol, AT',
     bullets: [
-      'Lead developer migrating a legacy Windows desktop product into a cloud-ready web application — independently deriving requirements, architecture, and work packages from the specification since Jan 2026.',
+      'Lead developer migrating a legacy Windows desktop product to a cloud-ready web app — independently deriving requirements, architecture, and work packages from the spec.',
       'Diagnosed and fixed a query over-fetching bug causing timeouts on large deliveries (200+ items).',
       'Implemented MFA (TOTP) with Spring Security and SAML SSO with external partners.',
       'Upgraded Uptime Kuma from v1 to v2, migrating the underlying database from SQLite to MariaDB while preserving historical data.',
@@ -133,7 +137,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     title: 'Software Development · Project Collaboration',
     org: 'Independent project team · Syria',
     bullets: [
-      'Sole developer of an interactive Gantt scheduling module built with dhtmlxGantt in plain PHP (no framework), intended for integration into a workflow and project management product for business customers — built over six months within a three-person team.',
+      'Sole developer of an interactive Gantt scheduling module built with dhtmlxGantt in plain PHP, intended for integration into a workflow and project management product for business customers — built over six months within a three-person team.',
     ],
   },
   {
@@ -172,7 +176,6 @@ export const SKILLS: SkillDomain[] = [
       ['JUnit', 2],
       ['PHP', 2],
       ['Symfony', 2],
-      ['Slim Framework', 2],
       ['Node', 2],
     ],
   },
@@ -202,7 +205,6 @@ export const SKILLS: SkillDomain[] = [
       ['Linux', 2],
       ['Solr', 2],
       ['Nginx', 2],
-      ['GitHub Actions', 2],
       ['CI/CD', 2],
     ],
   },
@@ -214,7 +216,6 @@ export const SKILLS: SkillDomain[] = [
       ['Cyber Security', 2],
       ['JWT', 2],
       ['SSO', 2],
-      ['Python', 1],
     ],
   },
 ];

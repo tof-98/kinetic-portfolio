@@ -333,6 +333,32 @@ footer .ac {
   opacity: 1;
   transform: none;
 }
+/* scroll reveal for the main blocks — see initMotionReveal in scripts/layout.ts.
+   Not gated by prefers-reduced-motion, same as .rv above. The transition list
+   keeps translate/border/shadow so card hover effects still animate. */
+.mg-r {
+  opacity: 0;
+  transform: translateY(48px);
+  filter: blur(6px);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.9s ease,
+    translate 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  transition-delay:
+    calc(var(--mg-i, 0) * 90ms), calc(var(--mg-i, 0) * 90ms),
+    calc(var(--mg-i, 0) * 90ms), 0s, 0s, 0s;
+}
+.mg-r[data-mg-from='above']:not(.mg-on) {
+  transform: translateY(-48px);
+}
+.mg-r.mg-on {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
 
 /* ===== tweaks panel ===== */
 .ktweaks {
@@ -503,7 +529,7 @@ footer .ac {
   max-height: 88dvh;
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: var(--r-card);
   box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.85);
   overflow-x: hidden;
   overflow-y: auto;
@@ -802,19 +828,18 @@ footer .ac {
   padding-top: 6px;
 }
 .send {
-  font-family: var(--mono);
-  font-size: 13px;
+  font-family: var(--disp);
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.03em;
   cursor: pointer;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 20px;
+  padding: 12px 22px;
   border: 1px solid transparent;
-  border-radius: 2px;
+  border-radius: var(--r-ctl);
   background: var(--accent);
   color: #000;
   transition:

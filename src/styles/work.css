@@ -20,19 +20,18 @@
   --wacc: #818cf8;
   --wacc-mk: #a5b4fc;
 } /* Solr Search — indigo */
+/* bento: lead project spans 4×2, the next two stack beside it, last row halves */
 .kw-hi {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px;
 }
 .kw-row {
-  display: flex;
-  gap: 24px;
-  align-items: stretch;
+  display: contents;
 }
 .kw-c {
+  grid-column: span 3;
   position: relative;
-  flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -40,15 +39,16 @@
   overflow: hidden;
   border: 1px solid var(--line);
   background: var(--panel);
-  border-radius: 2px;
+  border-radius: var(--r-card);
   padding: 32px 34px 30px;
   transition:
-    transform 0.3s ease,
+    translate 0.3s ease,
     box-shadow 0.3s ease,
     border-color 0.3s ease;
 }
+/* hover lift via `translate`, not `transform` — transform belongs to the scroll reveal */
 .kw-c:hover {
-  transform: translateY(-3px);
+  translate: 0 -3px;
   border-color: color-mix(in srgb, var(--wacc) 30%, transparent);
   box-shadow: 0 16px 40px -12px color-mix(in srgb, var(--wacc) 35%, transparent);
 }
@@ -166,16 +166,27 @@
   border-color: var(--line-2);
 }
 @media (max-width: 900px) {
-  .kw-row {
-    flex-wrap: wrap;
+  .kw-hi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .kw-c {
-    flex: 1 1 calc(50% - 12px);
+  .kw-c,
+  .kw-c.h-2,
+  .kw-c.h-3 {
+    grid-column: span 1;
+  }
+  .kw-c.h-1 {
+    grid-column: 1 / -1;
+    grid-row: auto;
   }
 }
-@media (max-width: 560px) {
-  .kw-c {
-    flex: 1 1 100%;
+@media (max-width: 600px) {
+  .kw-hi {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kw-c,
+  .kw-c.h-2,
+  .kw-c.h-3 {
+    grid-column: 1 / -1;
   }
 }
 .work-foot {
@@ -194,24 +205,15 @@
   position: relative;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: var(--r-card);
   background: var(--panel);
-  margin-top: 14px;
-  transition:
-    transform 0.34s cubic-bezier(0.2, 0.7, 0.3, 1),
-    box-shadow 0.34s,
-    border-color 0.3s;
-}
-.kw-side:hover {
-  transform: translateY(-4px);
-  border-color: var(--line-2);
-  box-shadow: 0 28px 60px -34px var(--accent-dim);
+  margin-top: 20px;
 }
 .ks-bar {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 13px 22px;
+  padding: 14px 22px;
   border-bottom: 1px solid var(--line);
   background: var(--bg-2);
   font-family: var(--mono);
@@ -231,12 +233,6 @@
 .ks-host {
   color: var(--ink-2);
   white-space: nowrap;
-}
-.ks-stat {
-  white-space: nowrap;
-}
-.ks-stat.ac {
-  color: var(--accent);
 }
 .ks-live {
   margin-left: auto;
@@ -270,7 +266,7 @@
   }
 }
 .ks-info {
-  padding: 32px 34px;
+  padding: 34px 36px;
   display: flex;
   flex-direction: column;
 }
@@ -520,4 +516,77 @@
   border: 1px solid var(--line);
   padding: 3px 8px;
   white-space: nowrap;
+}
+
+/* ===== bento sizing ===== */
+.kw-c.h-1 {
+  grid-column: span 4;
+  grid-row: span 2;
+}
+.kw-c.h-2,
+.kw-c.h-3 {
+  grid-column: span 2;
+}
+/* lead project fills its tall cell: bigger type, content anchored to the bottom */
+.kw-c.h-1 .kw-text {
+  margin-top: auto;
+}
+.kw-c.h-1 .kw-name {
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+.kw-c.h-1 .kw-desc {
+  font-size: 15.5px;
+  max-width: 48ch;
+}
+.kw-c.h-2 .kw-name,
+.kw-c.h-3 .kw-name {
+  font-size: 20px;
+}
+.kw-tags span {
+  border-radius: var(--r-ctl);
+}
+
+/* ===== Vaultwarden card — one status signal, pill labels, less mono ===== */
+.ks-live {
+  border-radius: var(--r-ctl);
+  background: var(--accent-dim);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  font-family: var(--disp);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* badge on top, tags anchored to the bottom → balances the flow column */
+.kw-side .kw-meta {
+  width: fit-content;
+  padding: 5px 12px;
+  border-radius: var(--r-ctl);
+  background: var(--accent-dim);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+}
+.ks-name {
+  font-size: clamp(26px, 2.4vw, 32px);
+  letter-spacing: -0.02em;
+  margin: 14px 0 12px;
+}
+.kw-side .kw-tags {
+  margin-top: auto;
+  padding-top: 24px;
+}
+.kp-trace,
+.kp-tag {
+  border-radius: var(--r-ctl);
+  padding: 3px 10px;
+}
+.kp-txt b {
+  text-transform: none;
+  font-size: 14.5px;
+}
+.kp-txt span {
+  font-family: var(--disp);
+  font-size: 12px;
 }
