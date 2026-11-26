@@ -55,7 +55,7 @@ export const HL: Project[] = [
     group: 'Platform · Migration',
     scale: 'Lead developer',
     name: 'Legacy Desktop → Web Platform',
-    desc: 'Replacing a long-established Windows desktop product with a web application for schools across Germany — lead developer, from specification to implementation.',
+    desc: 'Replacing a long-established Windows desktop product with a web application for schools across Germany — lead developer, from specification to implementation: 13 work packages / 130 tickets, 12 of 13 delivered.',
     tags: ['Java', 'Spring', 'React'],
   },
   {
@@ -65,7 +65,7 @@ export const HL: Project[] = [
     group: 'API · Integration',
     scale: 'Multi-tenant',
     name: 'Transactional Email API',
-    desc: "Integrated Scaleway's transactional email API after clients reported that important emails arrived too late — now adopted by multiple client institutions.",
+    desc: "Integrated Scaleway's transactional email API with custom HTML email templates, cutting delivery of time-critical emails from minutes to seconds — now used by 27 client institutions.",
     tags: ['Java', 'Spring Boot', 'Scaleway'],
   },
   {
@@ -85,7 +85,7 @@ export const HL: Project[] = [
     group: 'Full Stack · UX',
     scale: 'Per-institution',
     name: 'Book Star-Rating System',
-    desc: 'Optional anonymous-rating prevention with per-institution admin controls. Very positive client feedback.',
+    desc: 'Optional anonymous-rating prevention with per-institution admin controls. Adopted by 10+ client libraries with very positive feedback.',
     tags: ['Spring Boot', 'PHP', 'Drupal'],
   },
   {
@@ -121,10 +121,11 @@ export const EXPERIENCE: ExperienceEntry[] = [
     title: 'Full-Stack Developer',
     org: 'LITTERA Software & Consulting · Hall in Tirol, AT',
     bullets: [
-      'Lead developer migrating a legacy Windows desktop product to a cloud-ready web app — independently deriving requirements, architecture, and work packages from the spec.',
-      'Diagnosed and fixed a query over-fetching bug causing timeouts on large deliveries (200+ items).',
+      'Lead developer migrating a legacy Windows desktop product to a cloud-ready web app — independently deriving requirements, architecture, and work packages from the spec (130 tickets in YouTrack).',
+      'Diagnosed and fixed a query over-fetching bug causing timeouts on large deliveries (200+ items), cutting load time from 60+ s to under 2 s.',
       'Implemented MFA (TOTP) with Spring Security and SAML SSO with external partners.',
       'Upgraded Uptime Kuma from v1 to v2, migrating the underlying database from SQLite to MariaDB while preserving historical data.',
+      'Uses AI assistants purposefully and responsibly across the entire development process — from solution design and implementation planning to code review and refactoring — verifying all output for correctness and security.',
       'Mentored and onboarded a junior developer/intern through technical guidance, structured code reviews, and pair programming.',
     ],
   },
@@ -132,12 +133,12 @@ export const EXPERIENCE: ExperienceEntry[] = [
     kind: 'role',
     hash: '3e9a17f',
     refPt: 'tag:',
-    refText: 'collab',
-    date: 'Mar – Sep 2023',
-    title: 'Software Development · Project Collaboration',
-    org: 'Independent project team · Syria',
+    refText: 'freelance',
+    date: 'Apr – Aug 2023',
+    title: 'Freelance Software Developer',
+    org: 'Freelance · Project management software · Syria',
     bullets: [
-      'Sole developer of an interactive Gantt scheduling module built with dhtmlxGantt in plain PHP, intended for integration into a workflow and project management product for business customers — built over six months within a three-person team.',
+      'Built the complete Gantt module of a project management product with vanilla JavaScript (dhtmlxGantt) and a PHP backend: drag-and-drop scheduling, dependencies, assignment, progress, overdue highlighting, milestone → work package → task hierarchy.',
     ],
   },
   {
@@ -185,7 +186,6 @@ export const SKILLS: SkillDomain[] = [
     items: [
       ['JavaScript', 3],
       ['TypeScript', 3],
-      ['jQuery', 3],
       ['HTML / CSS', 3],
       ['Astro', 3],
       ['Tailwind', 2],
@@ -205,7 +205,6 @@ export const SKILLS: SkillDomain[] = [
       ['Linux', 2],
       ['Solr', 2],
       ['Nginx', 2],
-      ['CI/CD', 2],
     ],
   },
   {
@@ -214,8 +213,9 @@ export const SKILLS: SkillDomain[] = [
     note: 'security-first',
     items: [
       ['Cyber Security', 2],
+      ['MFA (TOTP)', 2],
+      ['SAML SSO', 2],
       ['JWT', 2],
-      ['SSO', 2],
     ],
   },
 ];
