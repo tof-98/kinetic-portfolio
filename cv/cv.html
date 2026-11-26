@@ -14,8 +14,6 @@
         --muted: #6e6e6e;
         --dark: #1c2126;
         --gold: #b08430;
-        --strip: #faf7f1;
-        --strip-border: #efe6d6;
         --tag-border: #d9d9d9;
         --serif: 'Liberation Serif', 'Times New Roman', Times, serif;
         --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -44,7 +42,9 @@
         color: var(--text);
         font-family: var(--sans);
         font-size: 12px;
-        line-height: 1.42;
+        line-height: 1.37;
+        /* Ligatures (ff → ﬀ) break ATS keyword search on the extracted text. */
+        font-variant-ligatures: none;
       }
 
       strong {
@@ -75,7 +75,6 @@
       .role {
         margin-top: 2px;
         font-size: 12.5px;
-        letter-spacing: 3px;
         text-transform: uppercase;
         color: #e3c98f;
       }
@@ -96,21 +95,9 @@
         margin: 0 6px;
       }
 
-      /* ── Highlight strip ── */
-      .strip {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 24px;
-        background: var(--strip);
-        border-bottom: 1px solid var(--strip-border);
-        padding: 6px 40px 5px 44px;
-        font-size: 12.5px;
-        line-height: 1.35;
-      }
-
       /* ── Body ── */
       main {
-        padding: 10px 40px 0;
+        padding: 12px 40px 0;
       }
 
       h2 {
@@ -120,7 +107,7 @@
         color: var(--ink);
         padding: 0 0 2px;
         border-bottom: 1.5px solid var(--gold);
-        margin: 9px 0 7px;
+        margin: 8px 0 6px;
       }
 
       section:first-child h2 {
@@ -131,23 +118,21 @@
         list-style: none;
       }
 
+      /* Marker stays in normal flow (no absolute positioning): PDF text
+         extractors / ATS otherwise read every list after the rest of the page. */
       .arrows li {
-        position: relative;
         padding-left: 15px;
-        margin-bottom: 4px;
+        text-indent: -15px;
+        margin-bottom: 2px;
       }
 
       .arrows li::before {
         content: '▸';
-        position: absolute;
-        left: 0;
-        top: 0;
+        display: inline-block;
+        width: 11px; /* + the collapsed space after it ≈ the 15px indent */
+        text-indent: 0;
         color: var(--gold);
         font-size: 11px;
-      }
-
-      .strip .arrows li {
-        margin: 0;
       }
 
       .job + .job {
@@ -215,7 +200,6 @@
       .skill-label {
         font-size: 11px;
         font-weight: 700;
-        letter-spacing: 2px;
         text-transform: uppercase;
         color: var(--gold);
         margin: 6px 0 3px;
@@ -289,7 +273,7 @@
       <div class="contact">
         <div>
           <a href="mailto:toufichanna00@gmail.com">toufichanna00@gmail.com</a
-          ><span class="sep">·</span>(+43) 0676 5508715<span class="sep">·</span
+          ><span class="sep">·</span>+43 676 5508715<span class="sep">·</span
           >Hall in Tirol, Austria
         </div>
         <div>
@@ -301,27 +285,24 @@
             >linkedin.com/in/toufic-hanna</a
           >
         </div>
+        <div>
+          Work authorization: Red-White-Red Card plus – unrestricted access
+          to the Austrian labour market
+        </div>
       </div>
     </header>
-
-    <ul class="strip arrows">
-      <li><strong>Owned</strong> a Windows→web migration</li>
-      <li><strong>MFA &amp; SAML SSO</strong> across the platform</li>
-      <li>SQL performance: timeout <strong>eliminated</strong></li>
-    </ul>
 
     <main>
       <section>
         <h2>Summary</h2>
         <p>
-          Full-stack developer with around 3 years of experience building
-          secure, scalable web applications. Focused on
-          <strong>Java/Spring backends</strong> and
-          <strong>React frontends</strong>, with particular strength in
-          authentication, API design and database performance. Authorized to
-          work in Austria; continuously employed since January 2024. Eligible to
-          switch to the Red-White-Red Card plus (unrestricted labour market
-          access).
+          Full-stack developer with 3 years of experience building secure,
+          multi-tenant web applications with
+          <strong>Java/Spring Boot</strong> and <strong>React</strong>.
+          Independently owned the migration of a Windows desktop application to
+          the web and rolled out MFA and SAML single sign-on platform-wide.
+          Strong in authentication, API design and SQL performance tuning;
+          fluent in German (C1).
         </p>
       </section>
 
@@ -344,61 +325,77 @@
           <ul class="arrows">
             <li>
               <strong>Independently owned</strong> the migration of a Windows
-              desktop application to a web application: spec broken into work
-              packages, tickets estimated and delivered.
+              desktop application to a web application (React, Spring Boot):
+              broke the spec into
+              <strong>13 work packages / 130 tickets</strong> in YouTrack and estimated
+              them; <strong>12 of 13</strong> delivered so far.
+            </li>
+            <li>
+              Rolled out <strong>MFA (TOTP)</strong> platform-wide with Spring
+              Security and built <strong>SAML-based single sign-on</strong> for
+              a partner institution: portal users open the
+              <strong>OPAC already signed in with one click</strong>, verified
+              against the library system and logged in via
+              <strong>JWT</strong>.
             </li>
             <li>
               Diagnosed a timeout on <strong>200+ items</strong> as
-              over-fetching and eliminated it <strong>entirely</strong> with an
+              over-fetching and cut the load time from
+              <strong>over&nbsp;60&nbsp;s to under&nbsp;2&nbsp;s</strong> with an
               optimized SQL query.
             </li>
             <li>
-              Rolled out <strong>MFA (TOTP)</strong> with Spring Security
-              platform-wide and built
-              <strong>SAML-based single sign-on</strong> with external partners.
-            </li>
-            <li>
               Integrated <strong>Scaleway's Transactional Email API</strong>
-              (Spring Boot, multi-tenant), ending delayed delivery of
-              time-critical emails — now adopted by
-              <strong>multiple client institutions</strong>.
+              (Spring Boot, multi-tenant) including custom-built
+              <strong>HTML email templates</strong>, cutting delivery delays of
+              time-critical emails from <strong>minutes to seconds</strong>;
+              now used by <strong>27 client institutions</strong>.
             </li>
             <li>
-              Migrated <strong>Uptime Kuma from v1 to v2</strong> under a
-              dedicated Linux user, including the database move from
-              <strong>SQLite to MariaDB</strong> with all history kept; ran both
-              instances side by side until v2 was proven stable, then retired
-              v1.
+              Built the <strong>Curated Offer</strong> procurement module in
+              <strong>Direct Purchase</strong>, a standalone service integrated
+              with the core platform via API: suppliers import time-limited
+              offers from Excel and assign them to selected libraries.
             </li>
             <li>
-              Built a book rating system with configurable anonymous-rating
-              prevention – positive feedback from
-              <strong>multiple client libraries</strong>.
+              Built a book rating system that lets each library decide whether
+              readers must be logged in to rate; adopted by
+              <strong>10+ client libraries</strong>.
+            </li>
+            <li>
+              Uses <strong>AI assistants</strong> purposefully and responsibly
+              across the entire development process – from solution design and
+              implementation planning to code review and refactoring –
+              verifying all output for correctness and security.
+            </li>
+            <li>
+              Mentored a <strong>junior intern</strong> through onboarding and
+              code reviews.
             </li>
           </ul>
           <p class="also">
             <strong>Also:</strong> Batch cataloguing across multiple ISBN-13s,
-            procurement module with Excel import and supplier API, Solr
-            autocomplete, bulk close of lending sessions in React, RFID SDK
-            migration, production support through log and
-            issue analysis; mentoring a junior intern through onboarding and code
-            reviews.
+            Solr autocomplete, bulk closing of lending sessions in React, RFID
+            SDK migration of the local Java client service (antennas, RFID and
+            card printers), Uptime Kuma v1 → v2 (SQLite → MariaDB).
           </p>
         </div>
 
         <div class="job">
           <div class="job-head">
-            <span class="job-title">Software Developer</span>
-            <span class="date">2023</span>
+            <span class="job-title">Freelance Software Developer</span>
+            <span class="date">April – August 2023</span>
           </div>
           <div class="org">
-            <strong>Collaborative Project</strong
-            ><span class="meta">Syria</span>
+            <strong>Freelance</strong
+            ><span class="meta">Project management software (PMS) · Syria</span>
           </div>
           <ul class="arrows">
             <li>
-              Implemented a full Gantt chart module using dhtmlxGantt (pure PHP,
-              no framework), delivered in <strong>six months</strong>.
+              Built the complete Gantt chart module of a project management
+              software (<strong>vanilla JavaScript</strong> with dhtmlxGantt, PHP backend): drag-and-drop
+              scheduling, dependencies, assignment, progress, overdue
+              highlighting, milestone → work package → task hierarchy.
             </li>
           </ul>
         </div>
@@ -430,8 +427,8 @@
           </div>
         </div>
         <p class="also">
-          <strong>Also:</strong> PHP, Symfony, Node.js, jQuery, Drupal, MariaDB,
-          Maven, Bash, Oracle Cloud.
+          <strong>Also:</strong> PHP, Symfony, Node.js, MariaDB, Maven, Bash,
+          Oracle Cloud.
         </p>
       </section>
 
@@ -472,16 +469,6 @@
           <h2>Certifications</h2>
           <ul class="arrows certs">
             <li>
-              Google AI Professional Certificate<span class="meta"
-                >Coursera, June 2026</span
-              >
-            </li>
-            <li>
-              AI Fundamentals &amp; Compliance<span class="meta"
-                >Mindlane, February 2026</span
-              >
-            </li>
-            <li>
               Google Cybersecurity Professional Certificate<span class="meta"
                 >Coursera, December 2025</span
               >
@@ -489,6 +476,16 @@
             <li>
               Object Oriented Java: Data Structures and Beyond<span class="meta"
                 >Coursera, November 2023</span
+              >
+            </li>
+            <li>
+              Google AI Professional Certificate<span class="meta"
+                >Coursera, June 2026</span
+              >
+            </li>
+            <li>
+              AI Fundamentals &amp; Compliance<span class="meta"
+                >Mindlane, February 2026</span
               >
             </li>
           </ul>

@@ -15,8 +15,6 @@
         --muted: #6e6e6e;
         --dark: #1c2126;
         --gold: #b08430;
-        --strip: #faf7f1;
-        --strip-border: #efe6d6;
         --tag-border: #d9d9d9;
         --serif: 'Liberation Serif', 'Times New Roman', Times, serif;
         --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -45,7 +43,9 @@
         color: var(--text);
         font-family: var(--sans);
         font-size: 12px;
-        line-height: 1.42;
+        line-height: 1.37;
+        /* Ligatures (ff → ﬀ) break ATS keyword search on the extracted text. */
+        font-variant-ligatures: none;
       }
 
       strong {
@@ -76,7 +76,6 @@
       .role {
         margin-top: 2px;
         font-size: 12.5px;
-        letter-spacing: 3px;
         text-transform: uppercase;
         color: #e3c98f;
       }
@@ -97,21 +96,9 @@
         margin: 0 6px;
       }
 
-      /* ── Highlight strip ── */
-      .strip {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 24px;
-        background: var(--strip);
-        border-bottom: 1px solid var(--strip-border);
-        padding: 6px 40px 5px 44px;
-        font-size: 12.5px;
-        line-height: 1.35;
-      }
-
       /* ── Body ── */
       main {
-        padding: 10px 40px 0;
+        padding: 12px 40px 0;
       }
 
       h2 {
@@ -121,7 +108,7 @@
         color: var(--ink);
         padding: 0 0 2px;
         border-bottom: 1.5px solid var(--gold);
-        margin: 9px 0 7px;
+        margin: 8px 0 6px;
       }
 
       section:first-child h2 {
@@ -132,23 +119,21 @@
         list-style: none;
       }
 
+      /* Marker stays in normal flow (no absolute positioning): PDF text
+         extractors / ATS otherwise read every list after the rest of the page. */
       .arrows li {
-        position: relative;
         padding-left: 15px;
-        margin-bottom: 4px;
+        text-indent: -15px;
+        margin-bottom: 2px;
       }
 
       .arrows li::before {
         content: '▸';
-        position: absolute;
-        left: 0;
-        top: 0;
+        display: inline-block;
+        width: 11px; /* + the collapsed space after it ≈ the 15px indent */
+        text-indent: 0;
         color: var(--gold);
         font-size: 11px;
-      }
-
-      .strip .arrows li {
-        margin: 0;
       }
 
       .job + .job {
@@ -216,7 +201,6 @@
       .skill-label {
         font-size: 11px;
         font-weight: 700;
-        letter-spacing: 2px;
         text-transform: uppercase;
         color: var(--gold);
         margin: 6px 0 3px;
@@ -290,7 +274,7 @@
       <div class="contact">
         <div>
           <a href="mailto:toufichanna00@gmail.com">toufichanna00@gmail.com</a
-          ><span class="sep">·</span>(+43) 0676 5508715<span class="sep">·</span
+          ><span class="sep">·</span>+43 676 5508715<span class="sep">·</span
           >Hall in Tirol, Österreich
         </div>
         <div>
@@ -302,26 +286,24 @@
             >linkedin.com/in/toufic-hanna</a
           >
         </div>
+        <div>
+          Arbeitserlaubnis: Rot-Weiß-Rot-Karte plus – freier Zugang zum
+          österreichischen Arbeitsmarkt
+        </div>
       </div>
     </header>
-
-    <ul class="strip arrows">
-      <li>Windows→Web-Migration <strong>eigenverantwortet</strong></li>
-      <li><strong>MFA &amp; SAML-SSO</strong> plattformweit</li>
-      <li>SQL-Performance: Timeout <strong>eliminiert</strong></li>
-    </ul>
 
     <main>
       <section>
         <h2>Profil</h2>
         <p>
-          Full-Stack Developer mit rund 3 Jahren Erfahrung mit sicheren,
-          skalierbaren Webanwendungen. Schwerpunkt auf
-          <strong>Java/Spring-Backends</strong> und
-          <strong>React-Frontends</strong>, Stärken in Authentifizierung,
-          API-Design und Datenbank-Performance. Arbeitsberechtigt in Österreich,
-          seit Januar 2024 durchgehend beschäftigt; Wechsel zur
-          Rot-Weiß-Rot-Karte plus (freier Arbeitsmarktzugang) möglich.
+          Full-Stack Developer mit 3 Jahren Erfahrung in sicheren,
+          mandantenfähigen Webanwendungen mit
+          <strong>Java/Spring Boot</strong> und <strong>React</strong>.
+          Verantwortet eigenständig die Migration einer
+          Windows-Desktop-Anwendung ins Web und führte MFA und
+          SAML-Single-Sign-On plattformweit ein. Stärken in Authentifizierung,
+          API-Design und SQL-Performance-Tuning; Deutsch auf C1-Niveau.
         </p>
       </section>
 
@@ -344,63 +326,80 @@
           <ul class="arrows">
             <li>
               Verantwortet <strong>eigenständig</strong> die Migration einer
-              Windows-Desktop-Anwendung auf eine Web-Anwendung: Spezifikation in
-              Arbeitspakete zerlegt, Tickets geschätzt und umgesetzt.
-            </li>
-            <li>
-              Diagnostizierte einen Timeout bei
-              <strong>über 200 Positionen</strong> als Over-Fetching und behob
-              ihn per optimierter SQL-Abfrage <strong>vollständig</strong>.
+              Windows-Desktop-Anwendung zu einer Web-Anwendung (React, Spring
+              Boot): Spezifikation in
+              <strong>13 Arbeitspakete mit 130 Tickets</strong> in YouTrack zerlegt und
+              geschätzt; <strong>12 von 13</strong> bereits umgesetzt.
             </li>
             <li>
               Führte <strong>MFA (TOTP)</strong> mit Spring Security
               plattformweit ein und baute
-              <strong>SAML-basiertes Single Sign-On</strong> mit externen
-              Partnern.
+              <strong>SAML-basiertes Single Sign-On</strong> für eine
+              Partnerinstitution: Nutzer ihres Portals öffnen den
+              <strong>OPAC per Klick bereits angemeldet</strong> – Abgleich mit
+              dem Bibliothekssystem, Anmeldung per <strong>JWT</strong>.
+            </li>
+            <li>
+              Erkannte Over-Fetching als Ursache eines Timeouts bei
+              <strong>über 200 Positionen</strong> und senkte die Ladezeit per
+              SQL-Optimierung von
+              <strong>über&nbsp;60&nbsp;s auf unter&nbsp;2&nbsp;s</strong>.
             </li>
             <li>
               Integrierte die
               <strong>Transactional Email API von Scaleway</strong> (Spring
-              Boot, mandantenfähig) und beendete die verzögerte Zustellung
-              zeitkritischer E-Mails – inzwischen von
-              <strong>mehreren Kundeninstitutionen</strong> genutzt.
+              Boot, mandantenfähig) inkl. selbst entwickelter
+              <strong>HTML-E-Mail-Templates</strong>: Zustellung zeitkritischer E-Mails von
+              <strong>Minuten auf Sekunden</strong> verkürzt, im Einsatz bei
+              <strong>27 Kundeninstitutionen</strong>.
             </li>
             <li>
-              Migrierte <strong>Uptime Kuma von v1 auf v2</strong> unter einem
-              eigenen Linux-Benutzer, inkl. Datenbankumzug von
-              <strong>SQLite auf MariaDB</strong> mit vollständiger Historie;
-              beide Instanzen parallel betrieben, bis v2 nachweislich stabil
-              lief, dann v1 abgeschaltet.
+              Entwickelte im eigenständigen, per API angebundenen Service
+              <strong>Direct Purchase</strong> das Beschaffungsmodul
+              <strong>Kuratierte Angebotslisten</strong>: Lieferanten erstellen
+              sie per Excel-Import, befristet und für ausgewählte Bibliotheken.
             </li>
             <li>
-              Entwickelte ein Buch-Bewertungssystem mit konfigurierbarem Schutz
-              vor anonymen Bewertungen – positives Feedback
-              <strong>mehrerer Kundenbibliotheken</strong>.
+              Entwickelte ein Buch-Bewertungssystem, bei dem jede Bibliothek
+              festlegt, ob Leser zum Bewerten angemeldet sein müssen – im
+              Einsatz bei <strong>über 10 Kundenbibliotheken</strong>.
+            </li>
+            <li>
+              Setzt <strong>KI-Assistenten</strong> zielgerichtet und
+              verantwortungsvoll im gesamten Entwicklungsprozess ein – von
+              Lösungsentwurf und Umsetzungsplanung bis zu Code Review und
+              Refactoring; Ergebnisse werden stets selbst auf Korrektheit und
+              Sicherheit geprüft.
+            </li>
+            <li>
+              Begleitete einen <strong>Junior-Praktikanten</strong> durch
+              Onboarding und Code Reviews.
             </li>
           </ul>
           <p class="also">
             <strong>Außerdem:</strong> Batch-Katalogisierung über mehrere
-            ISBN-13, Beschaffungsmodul mit Excel-Import und Lieferanten-API,
-            Solr-Autocomplete, Bulk-Abschluss von Ausleih-Sessions in React,
-            RFID-SDK-Migration, Produktivbetreuung durch Log- und Fehleranalyse;
-            Begleitung eines Junior-Praktikanten durch Onboarding und Code
-            Reviews.
+            ISBN-13, Solr-Autocomplete, Bulk-Abschluss von Ausleihen (React),
+            RFID-SDK-Migration im lokalen Java-Client-Service (Antennen,
+            RFID-/Kartendrucker), Uptime Kuma v1 → v2 (SQLite → MariaDB).
           </p>
         </div>
 
         <div class="job">
           <div class="job-head">
-            <span class="job-title">Software Developer</span>
-            <span class="date">2023</span>
+            <span class="job-title">Freelance Software Developer</span>
+            <span class="date">April – August 2023</span>
           </div>
           <div class="org">
-            <strong>Kollaboratives Projekt</strong
-            ><span class="meta">Syrien</span>
+            <strong>Freelance</strong
+            ><span class="meta">Projektmanagement-Software (PMS) · Syrien</span>
           </div>
           <ul class="arrows">
             <li>
-              Implementierte ein komplettes Gantt-Chart-Modul mit dhtmlxGantt
-              (reines PHP, ohne Framework) in <strong>sechs Monaten</strong>.
+              Entwickelte das komplette Gantt-Modul einer
+              Projektmanagement-Software (<strong>Vanilla JavaScript</strong> mit
+              dhtmlxGantt, PHP-Backend): Drag-and-drop-Planung, Abhängigkeiten, Zuweisung,
+              Fortschritt, Überfällig-Markierung, Meilenstein → Arbeitspaket →
+              Aufgabe.
             </li>
           </ul>
         </div>
@@ -432,8 +431,8 @@
           </div>
         </div>
         <p class="also">
-          <strong>Außerdem:</strong> PHP, Symfony, Node.js, jQuery, Drupal,
-          MariaDB, Maven, Bash, Oracle Cloud.
+          <strong>Außerdem:</strong> PHP, Symfony, Node.js, MariaDB, Maven,
+          Bash, Oracle Cloud.
         </p>
       </section>
 
@@ -474,16 +473,6 @@
           <h2>Zertifikate</h2>
           <ul class="arrows certs">
             <li>
-              Google AI Professional Certificate<span class="meta"
-                >Coursera, Juni 2026</span
-              >
-            </li>
-            <li>
-              AI Fundamentals &amp; Compliance<span class="meta"
-                >Mindlane, Februar 2026</span
-              >
-            </li>
-            <li>
               Google Cybersecurity Professional Certificate<span class="meta"
                 >Coursera, Dezember 2025</span
               >
@@ -491,6 +480,16 @@
             <li>
               Object Oriented Java: Data Structures and Beyond<span class="meta"
                 >Coursera, November 2023</span
+              >
+            </li>
+            <li>
+              Google AI Professional Certificate<span class="meta"
+                >Coursera, Juni 2026</span
+              >
+            </li>
+            <li>
+              AI Fundamentals &amp; Compliance<span class="meta"
+                >Mindlane, Februar 2026</span
               >
             </li>
           </ul>
