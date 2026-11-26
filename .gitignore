@@ -43,3 +43,5 @@ design/
 docker-compose.override.yml
 
 docs/
+# Tailored CVs and application documents (personal, never commit)
+personal-applications/
